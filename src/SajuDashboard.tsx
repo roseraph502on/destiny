@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:8000')
 type ElementType = 'wood' | 'fire' | 'earth' | 'metal' | 'water'
 type PillarKey = 'year' | 'month' | 'day' | 'hour'
 type Result = { pillars: Record<PillarKey, string>; element_counts: Record<ElementType, number>; strength: string; gyeokguk: string; yongsin: string[]; luck_pillars: { age: number; korean: string }[]; yearly_luck: { korean: string; stem: string; branch: string }; monthly_luck: { korean: string; stem: string; branch: string }[]; daily_luck: { korean: string; stem: string; branch: string } }
